@@ -38,7 +38,8 @@ async function writeFileAsync(filename, content) {
     console.log('Файл успішно записано');
   } catch (error) {
     console.error('Помилка при записі файлу:', error);
-    throw error;
+    // Повертаємо помилку замість викидання
+    return error;
   }
 }
 
@@ -89,7 +90,8 @@ async function readFileAsync(filename) {
     } else {
       console.error('Помилка при читанні файлу:', error);
     }
-    // Не викидаємо помилку далі, тільки логуємо
+    // Повертаємо null при помилці
+    return null;
   }
 }
 
